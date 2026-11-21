@@ -29,7 +29,8 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.MCVersion("1.7.10")
 @IFMLLoadingPlugin.TransformerExclusions({ "com.gtnewhorizons.gtnhextlib", "com.falsepattern.deploader",
-        "it.unimi.dsi.fastutil", "org.joml", "com.mojang.brigadier", "xyz.wagyourtail.jvmdowngrader" })
+        "it.unimi.dsi.fastutil", "org.joml", "com.mojang.brigadier", "xyz.wagyourtail.jvmdowngrader", "org.sqlite",
+        "com.github.luben.zstd", "net.jpountz", "org.tukaani.xz", "com.electronwill.nightconfig" })
 public class GTNHExtLibCore implements IFMLLoadingPlugin {
 
     private static final Logger LOG = LogManager.getLogger("GTNHExtLib");
