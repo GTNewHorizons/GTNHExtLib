@@ -7,6 +7,7 @@ Currently bundled:
 - `org.joml:joml` (MIT)
 - `com.mojang:brigadier` (MIT)
 - `com.github.GTNewHorizons:DataFixerUpper-J8` (MIT)
+- `com.github.luben:zstd-jni` (BSD 2-Clause)
 - `xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api` (LGPL 2.1, downgraded-8 + downgraded-17 variants)
 
 ## Two distribution variants
