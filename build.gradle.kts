@@ -19,6 +19,41 @@ tasks.shadowJar {
     }
 }
 
+// Natives for platforms GTNH doesn't run on, stripped from the jars embedded in the fat jar.
+// The slim jar downloads the unmodified jars from Maven.
+val strippedNatives = mapOf(
+    "sqlite-jdbc" to listOf(
+        "org/sqlite/native/FreeBSD/**",
+        "org/sqlite/native/*/x86/**",
+        "org/sqlite/native/*/arm*/**",
+        "org/sqlite/native/*/ppc64/**",
+        "org/sqlite/native/*/riscv64/**",
+    ),
+    "zstd-jni" to listOf(
+        "aix/**",
+        "freebsd/**",
+        "linux/arm/**",
+        "linux/i386/**",
+        "linux/loongarch64/**",
+        "linux/mips64/**",
+        "linux/ppc64*/**",
+        "linux/riscv64/**",
+        "linux/s390x/**",
+        "win/x86/**",
+    ),
+)
+
+val stripNatives = strippedNatives.map { (artifact, excludes) ->
+    tasks.register<Zip>("stripNatives-$artifact") {
+        val bundled = configurations["bundled"].filter { f -> f.name.startsWith("$artifact-") }
+        from(provider { zipTree(bundled.singleFile) }) {
+            exclude(excludes)
+        }
+        archiveFileName.set(provider { bundled.singleFile.name })
+        destinationDirectory.set(layout.buildDirectory.dir("strippedNatives"))
+    }
+}
+
 @Suppress("UNCHECKED_CAST")
 afterEvaluate {
     val allDeps = project.ext.get("depload_libs") as List<Pair<String, String>>
@@ -38,7 +73,8 @@ afterEvaluate {
             val path = "META-INF/falsepatternlib_repo/${parts[0].replace('.', '/')}/${parts[1]}/${parts[2]}/"
             val jarName = parts.drop(1).joinToString("-") + ".jar"
             into(path) {
-                from(bundled.filter { f -> f.name == jarName })
+                val stripped = stripNatives.firstOrNull { it.name == "stripNatives-${parts[1]}" }
+                from(stripped ?: bundled.filter { f -> f.name == jarName })
             }
         }
     }
@@ -81,6 +117,8 @@ tasks.sourcesJar {
     }) {
         exclude("META-INF/MANIFEST.MF")
         exclude("META-INF/versions/9/module-info.*")
+        // javadoc overview page, shipped by both fastutil and lz4-java
+        exclude("overview.html")
     }
 }
 
