@@ -21,7 +21,7 @@ def depload(String name, String java = "") {
 }
 
 def jvmDgVersion = "2.0.1"
-def fplibVersion = "1.11.0"
+def fplibVersion = "1.12.2"
 
 dependencies {
     deploader("com.falsepattern:falsepatternlib-mc1.7.10:${fplibVersion}:deploader") // LGPL 3.0
