@@ -8,10 +8,10 @@ Currently bundled:
 - `com.mojang:brigadier` (MIT)
 - `com.github.GTNewHorizons:DataFixerUpper-J8` (MIT)
 - `org.xerial:sqlite-jdbc` (Apache 2.0)
-- `com.github.luben:zstd-jni` (BSD 2-Clause)
 - `org.lz4:lz4-java` (Apache 2.0)
 - `org.tukaani:xz` (0BSD)
 - `com.electronwill.night-config:core/toml/json` (LGPL 3.0)
+- `com.github.luben:zstd-jni` (BSD 2-Clause)
 - `xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api` (LGPL 2.1, downgraded-8 + downgraded-17 variants)
 
 ## Two distribution variants
